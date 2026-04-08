@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Missão Aprovação Exu - PACOTE FINAL</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <style>
+    body { font-family: Arial; margin:0; background:#eef2f7; }
+    header { background:#020617; color:white; padding:20px; text-align:center; }
+    nav { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; background:#0f172a; padding:10px; }
+    nav button { padding:10px; border:none; border-radius:10px; cursor:pointer; }
+    section { display:none; padding:20px; }
+    .active { display:block; }
+    .card { background:white; padding:15px; margin:10px 0; border-radius:12px; box-shadow:0 2px 5px rgba(0,0,0,0.1); }
+    .done { text-decoration: line-through; color: gray; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Missão Aprovação Exu</h1>
+  <p>PACOTE FINAL - SUA APROVAÇÃO COMEÇA AGORA</p>
+</header>
+
+<nav>
+  <button onclick="show('conteudos')">Conteúdos</button>
+  <button onclick="show('plano30')">Plano 30 dias</button>
+  <button onclick="show('legislacao')">Legislação</button>
+  <button onclick="show('checklist')">Checklist</button>
+  <button onclick="show('simulado')">Simulado</button>
+</nav>
+
+<section id="conteudos" class="active">
+  <div class="card"><b>Português:</b> interpretação (foco total), concordância, pontuação.</div>
+  <div class="card"><b>Matemática:</b> porcentagem, regra de três, operações.</div>
+  <div class="card"><b>Raciocínio Lógico:</b> sequências, lógica básica.</div>
+  <div class="card"><b>Informática:</b> Word, Excel, internet.</div>
+  <div class="card"><b>Específico:</b> atendimento, arquivamento, rotina administrativa.</div>
+</section>
+
+<section id="plano30">
+  <div class="card">
+    <h2>Plano de 30 dias</h2>
+    <p>Dias 1-10: Base (português + matemática)</p>
+    <p>Dias 11-20: adicionar informática + lógica</p>
+    <p>Dias 21-30: foco em questões + revisão</p>
+  </div>
+</section>
+
+<section id="legislacao">
+  <div class="card">
+    <h2>Lei Orgânica (resumo)</h2>
+    <p>Administração pública deve seguir legalidade, moralidade, publicidade e eficiência.</p>
+    <p>Servidor público deve cumprir deveres e atender população.</p>
+  </div>
+</section>
+
+<section id="checklist">
+  <div class="card">
+    <h2>Tarefas</h2>
+    <div id="lista"></div>
+    <input id="nova" placeholder="Nova tarefa">
+    <button onclick="addTask()">Adicionar</button>
+  </div>
+</section>
+
+<section id="simulado">
+  <div class="card">
+    <h2>Simulado real</h2>
+    <p id="pergunta"></p>
+    <button onclick="responder(0)">A</button>
+    <button onclick="responder(1)">B</button>
+    <button onclick="responder(2)">C</button>
+    <button onclick="responder(3)">D</button>
+    <p id="resultado"></p>
+    <p>Acertos: <span id="acertos">0</span> | Erros: <span id="erros">0</span></p>
+  </div>
+</section>
+
+<script>
+function show(id){
+ document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+
+function addTask(){
+ let txt = document.getElementById('nova').value;
+ let div = document.createElement('div');
+ div.innerHTML = `<input type='checkbox' onclick='this.nextElementSibling.classList.toggle("done")'> <span>${txt}</span>`;
+ document.getElementById('lista').appendChild(div);
+}
+
+let perguntas = [
+ {p:"Português: 'Fazem 2 anos' está correto?", r:1},
+ {p:"Matemática: 20% de 50 = 10?", r:0},
+ {p:"Lógica: sequência 2,4,6... próximo é 8?", r:0}
+];
+
+let atual=0, acertos=0, erros=0;
+
+function carregar(){
+ document.getElementById('pergunta').innerText = perguntas[atual].p;
+}
+
+function responder(resp){
+ if(resp===perguntas[atual].r){ acertos++; document.getElementById('resultado').innerText="Acertou ✔"; }
+ else { erros++; document.getElementById('resultado').innerText="Errou ❌"; }
+ document.getElementById('acertos').innerText = acertos;
+ document.getElementById('erros').innerText = erros;
+ atual = (atual+1)%perguntas.length;
+ carregar();
+}
+
+carregar();
+</script>
+
+</body>
+</html>
